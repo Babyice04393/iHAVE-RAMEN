@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I HAVE RAMEN - ระบบสั่งอาหาร</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #fafafa;
+        }
+        .ramen-card {
+            border-top: 4px solid #dc2626;
+        }
+        /* รูปภาพพื้นหลังแบนเนอร์หน้าร้านสไตล์ญี่ปุ่นโทนแดง-ดำ-ไม้ */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center 42%;
+        }
+        /* รูปแบบฟอนต์ญี่ปุ่นสำหรับชื่อร้าน */
+        .japanese-font {
+            font-family: 'Permanent Marker', 'Kanit', sans-serif;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 pb-24">
+
+    <div class="hero-bg text-white shadow-lg relative overflow-hidden">
+        <div class="max-w-md mx-auto text-center py-16 px-4 relative z-10">
+            <span class="inline-block bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-bold border border-white mb-2 shadow animate-pulse">Open</span>
+            
+            <h1 class="japanese-font text-4xl font-extrabold drop-shadow-[0_4px_6px_rgba(0,0,0,0.95)] text-amber-50">
+                I HAVE RAMEN
+            </h1>
+            <div class="w-20 h-1 bg-red-600 mx-auto my-3 rounded-full shadow-md"></div>
+            <p class="text-gray-100 text-sm font-medium drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] tracking-wide">
+                รสชาติตำรับญี่ปุ่นแท้ เข้มข้นถึงใจ ส่งตรงถึงโต๊ะคุณ
+            </p>
+        </div>
+    </div>
+
+    <div class="max-w-md mx-auto px-4 mt-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 mb-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4"><i class="fa-solid fa-user-utensils text-red-600 mr-2"></i>ข้อมูลผู้สั่งอาหาร</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">เลือกโต๊ะ <span class="text-red-500">*</span></label>
+                    <select id="tableSelect" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-gray-700 focus:outline-none focus:border-red-500 font-medium">
+                        <option value="">-- เลือกโต๊ะ --</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="A3">A3</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="B3">B3</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">ชื่อของคุณ <span class="text-red-500">*</span></label>
+                    <input type="text" id="customerName" placeholder="กรอกชื่อลูกค้า" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-gray-700 focus:outline-none focus:border-red-500">
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center justify-between">
+            <span><i class="fa-solid fa-bowl-food text-red-600 mr-2"></i>เมนูราเมงแนะนำ</span>
+            <span class="text-xs font-normal text-gray-500">5 รายการ</span>
+        </h2>
+        
+        <div id="menuContainer" class="space-y-4">
+            <div class="ramen-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex p-3 gap-3">
+                <img src="https://cdn.phototourl.com/free/2026-06-09-3fc782e4-189c-4f08-b613-afcc7c582e78.png" alt="ราเมงทงคตสึ" class="w-24 h-24 rounded-xl object-cover my-auto shadow-sm bg-gray-100">
+                <div class="flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-base leading-tight">ราเมงทงคตสึ</h3>
+                        <p class="text-xs text-gray-500 mt-1 line-clamp-2">น้ำซุปกระดูกหมูเคี่ยวเข้มข้น หอมมันกลมกล่อมนุ่มนวลเสิร์ฟพร้อมหมูชาชูต้นหอมไม้ เมนูไข่ต้ม และสาหร่าย</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-red-600 font-bold text-lg">฿169</span>
+                        <div class="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
+                            <button onclick="updateQty(1, -1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">-</button>
+                            <span id="qty-1" class="w-6 text-center font-semibold text-gray-800">0</span>
+                            <button onclick="updateQty(1, 1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ramen-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex p-3 gap-3">
+                <img src="https://cdn.phototourl.com/free/2026-06-09-a896b03e-ac25-4afe-9ea0-7a1b62343093.png" alt="ราเมงมิโซะเผ็ด" class="w-24 h-24 rounded-xl object-cover my-auto shadow-sm bg-gray-100">
+                <div class="flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-base leading-tight">ราเมงมิโซะเผ็ด</h3>
+                        <p class="text-xs text-gray-500 mt-1 line-clamp-2">ผสมน้ำซุปมิโซะสูตรพิเศษ พริกเผ็ดร้อน เข้มข้นจัดจ้านนุ่มหนีบเสิร์ฟพร้อมหมูสับผัดเผ็ดข้าวโพด ถั่วงอกต้นหอม และไข่ต้ม</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-red-600 font-bold text-lg">฿179</span>
+                        <div class="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
+                            <button onclick="updateQty(2, -1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">-</button>
+                            <span id="qty-2" class="w-6 text-center font-semibold text-gray-800">0</span>
+                            <button onclick="updateQty(2, 1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ramen-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex p-3 gap-3">
+                <img src="https://cdn.phototourl.com/free/2026-06-09-99ec64e5-6e93-4249-88dc-95f7e61f3cdb.png" alt="ราเมงโชยุ" class="w-24 h-24 rounded-xl object-cover my-auto shadow-sm bg-gray-100">
+                <div class="flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-base leading-tight">ราเมงโชยุ</h3>
+                        <p class="text-xs text-gray-500 mt-1 line-clamp-2">น้ำซุปโชยุหอมกลิ่นซีอิ้วญี่ปุ่น รสชาติเค็มกลมกล่อม เส้นนุ่ม เสิร์ฟพร้อมหมูซาซูไม้เมนมะ ต้นหอม และไข่ต้ม</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-red-600 font-bold text-lg">฿159</span>
+                        <div class="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
+                            <button onclick="updateQty(3, -1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">-</button>
+                            <span id="qty-3" class="w-6 text-center font-semibold text-gray-800">0</span>
+                            <button onclick="updateQty(3, 1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ramen-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex p-3 gap-3">
+                <img src="https://cdn.phototourl.com/free/2026-06-09-323f2f86-2dab-4aee-93c9-22bf87b7fb0b.png" alt="ราเมงกระเทียมดำ" class="w-24 h-24 rounded-xl object-cover my-auto shadow-sm bg-gray-100">
+                <div class="flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-base leading-tight">ราเมงกระเทียมดำ</h3>
+                        <p class="text-xs text-gray-500 mt-1 line-clamp-2">น้ำซุปกระดูกหมู หอมกลิ่นกระเทียมดำ เข้มข้น กลมกล่อม เส้นนุ่ม เสิร์ฟพร้อมหมูซาซู ต้นหอม ไม้เมนมะ และไข่ต้ม</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-red-600 font-bold text-lg">฿179</span>
+                        <div class="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
+                            <button onclick="updateQty(4, -1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">-</button>
+                            <span id="qty-4" class="w-6 text-center font-semibold text-gray-800">0</span>
+                            <button onclick="updateQty(4, 1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ramen-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex p-3 gap-3">
+                <img src="https://cdn.phototourl.com/free/2026-06-09-f4d76c9e-d70b-4ae1-a67b-cf1be8f6693e.png" alt="ราเมงไก่ข้น" class="w-24 h-24 rounded-xl object-cover my-auto shadow-sm bg-gray-100">
+                <div class="flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-base leading-tight">ราเมงไก่ข้น</h3>
+                        <p class="text-xs text-gray-500 mt-1 line-clamp-2">น้ำซุปไก่เข้มข้น เนียนนุ่ม ละมุนลิ้นเส้นนุ่ม เสิร์ฟพร้อมอกไก่ซุวี ต้นหอม หอมแดงเจียว และไข่ต้ม</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-red-600 font-bold text-lg">฿169</span>
+                        <div class="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
+                            <button onclick="updateQty(5, -1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">-</button>
+                            <span id="qty-5" class="w-6 text-center font-semibold text-gray-800">0</span>
+                            <button onclick="updateQty(5, 1)" class="w-7 h-7 bg-white rounded-md text-gray-600 hover:bg-red-500 hover:text-white transition flex items-center justify-center font-bold text-sm shadow-sm">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] z-50">
+        <div class="max-w-md mx-auto flex items-center justify-between gap-4">
+            <div>
+                <p class="text-xs text-gray-500">ราคารวมทั้งหมด</p>
+                <p class="text-2xl font-bold text-red-600">฿<span id="totalPrice">0</span></p>
+            </div>
+            <button onclick="submitOrder()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-md shadow-red-200 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> สั่งอาหาร & รับใบเสร็จ
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz63g6-GB0tyrgT5Syz24GczrRmT7dB-6DeWBLinCZ98OJzQkb3hURx2GaL4rbHqtpw/exec";
+
+        const menuData = {
+            1: { name: "ราเมงทงคตสึ", price: 169, qty: 0 },
+            2: { name: "ราเมงมิโซะเผ็ด", price: 179, qty: 0 },
+            3: { name: "ราเมงโชยุ", price: 159, qty: 0 },
+            4: { name: "ราเมงกระเทียมดำ", price: 179, qty: 0 },
+            5: { name: "ราเมงไก่ข้น", price: 169, qty: 0 }
+        };
+
+        function updateQty(id, change) {
+            let currentQty = menuData[id].qty;
+            let newQty = currentQty + change;
+            
+            if (newQty >= 0) {
+                menuData[id].qty = newQty;
+                document.getElementById(`qty-${id}`).innerText = newQty;
+                calculateTotal();
+            }
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            for (let id in menuData) {
+                total += menuData[id].price * menuData[id].qty;
+            }
+            document.getElementById('totalPrice').innerText = total;
+            return total;
+        }
+
+        async function submitOrder() {
+            const tableName = document.getElementById('tableSelect').value;
+            const customerName = document.getElementById('customerName').value.trim();
+            const total = calculateTotal();
+
+            if (!tableName) {
+                Swal.fire({ icon: 'warning', title: 'กรุณาเลือกโต๊ะ', text: 'กรุณาระบุเลขโต๊ะก่อนสั่งอาหารครับ', confirmButtonColor: '#dc2626' });
+                return;
+            }
+            if (!customerName) {
+                Swal.fire({ icon: 'warning', title: 'กรุณากรอกชื่อ', text: 'กรุณาระบุชื่อลูกค้าก่อนสั่งอาหารครับ', confirmButtonColor: '#dc2626' });
+                return;
+            }
+            if (total === 0) {
+                Swal.fire({ icon: 'warning', title: 'ตะกร้าว่างเปล่า', text: 'กรุณาเลือกเมนูราเมงอย่างน้อย 1 รายการครับ', confirmButtonColor: '#dc2626' });
+                return;
+            }
+
+            let orderItems = [];
+            let itemSummaryStrings = [];
+            for (let id in menuData) {
+                if (menuData[id].qty > 0) {
+                    orderItems.push({
+                        name: menuData[id].name,
+                        price: menuData[id].price,
+                        qty: menuData[id].qty,
+                        subtotal: menuData[id].price * menuData[id].qty
+                    });
+                    itemSummaryStrings.push(`${menuData[id].name} (${menuData[id].qty} ชาม)`);
+                }
+            }
+
+            Swal.fire({
+                title: 'กำลังบันทึกรายการสั่งซื้อ...',
+                text: 'ระบบกำลังนำข้อมูลส่งไปยัง Google Sheet และเตรียมใบเสร็จ',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading() }
+            });
+
+            const payload = {
+                table: tableName,
+                customer: customerName,
+                totalPrice: total,
+                items: JSON.stringify(orderItems),
+                summaryText: itemSummaryStrings.join(", ")
+            };
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'สั่งอาหารสำเร็จ!',
+                    text: 'รายการสั่งอาหารเข้าสู่ระบบแล้ว กำลังดาวน์โหลดใบเสร็จของคุณ...',
+                    confirmButtonColor: '#dc2626',
+                    timer: 3000
+                }).then(() => {
+                    generatePDF(tableName, customerName, orderItems, total);
+                    resetForm();
+                });
+
+            } catch (error) {
+                console.error("Error submitting order:", error);
+                Swal.fire({ icon: 'error', title: 'เกิดข้อผิดพลาด', text: 'ไม่สามารถติดต่อเซิร์ฟเวอร์ได้ แต่คุณยังคงพิมพ์ใบเสร็จได้', confirmButtonColor: '#dc2626' })
+                .then(() => {
+                    generatePDF(tableName, customerName, orderItems, total);
+                });
+            }
+        }
+
+        function generatePDF(table, customer, items, total) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: [80, 150]
+            });
+
+            doc.setFont("Helvetica", "bold");
+            doc.setFontSize(14);
+            doc.text("I HAVE RAMEN", 40, 12, { align: "center" });
+            
+            doc.setFont("Helvetica", "normal");
+            doc.setFontSize(9);
+            doc.text("----------------------------------------", 40, 17, { align: "center" });
+            doc.text(`Table: ${table} | Customer: ${customer}`, 6, 22);
+            doc.text(`Date: ${new Date().toLocaleDateString('th-TH')} ${new Date().toLocaleTimeString('th-TH')}`, 6, 27);
+            doc.text("----------------------------------------", 40, 32, { align: "center" });
+
+            let y = 38;
+            doc.setFont("Helvetica", "bold");
+            doc.text("Menu Items", 6, y);
+            doc.text("Qty", 52, y);
+            doc.text("Price", 68, y, { align: "right" });
+            y += 5;
+
+            doc.setFont("Helvetica", "normal");
+            items.forEach((item) => {
+                let engName = item.name === "ราเมงทงคตสึ" ? "Tonkotsu Ramen" : 
+                              item.name === "ราเมงมิโซะเผ็ด" ? "Spicy Miso Ramen" :
+                              item.name === "ราเมงโชยุ" ? "Shoyu Ramen" :
+                              item.name === "ราเมงกระเทียมดำ" ? "Black Garlic Ramen" : "Toripaitan Ramen";
+                
+                doc.text(engName, 6, y);
+                doc.text(String(item.qty), 54, y);
+                doc.text(`B${item.subtotal}`, 68, y, { align: "right" });
+                y += 5;
+            });
+
+            doc.text("----------------------------------------", 40, y, { align: "center" });
+            y += 6;
+            doc.setFontSize(11);
+            doc.setFont("Helvetica", "bold");
+            doc.text("TOTAL AMOUNT:", 6, y);
+            doc.text(`THB ${total}.00`, 68, y, { align: "right" });
+            y += 7;
+            doc.setFontSize(8);
+            doc.setFont("Helvetica", "normal");
+            doc.text("Thank you for dining with us!", 40, y, { align: "center" });
+
+            doc.save(`Receipt_Table_${table}_${customer}.pdf`);
+        }
+
+        function resetForm() {
+            document.getElementById('tableSelect').value = "";
+            document.getElementById('customerName').value = "";
+            for (let id in menuData) {
+                menuData[id].qty = 0;
+                document.getElementById(`qty-${id}`).innerText = "0";
+            }
+            calculateTotal();
+        }
+    </script>
+</body>
+</html>
